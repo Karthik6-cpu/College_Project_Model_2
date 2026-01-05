@@ -1,0 +1,31 @@
+body {
+    font-family: Arial;
+    background: #f4f8ff;
+}
+
+.exam-container {
+    width: 60%;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    margin-top: 40px;
+    border-radius: 12px;
+}
+
+.timer {
+    float: right;
+    font-weight: bold;
+    color: red;
+}
+
+.question {
+    margin: 20px 0;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}

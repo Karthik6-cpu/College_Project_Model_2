@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Capture</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/face_capture.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Face Capture for Verification</h2>
+
+    <!-- CAMERA CONTAINER -->
+    <div class="camera-box">
+        <video id="video" autoplay muted></video>
+
+        <!-- PLACEHOLDER (ONLY BEFORE CAMERA LOADS) -->
+        <div id="placeholder" class="placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="#d1d5db"/>
+                <rect x="7" y="9" width="10" height="6" rx="2" fill="#6b7280"/>
+                <circle cx="12" cy="12" r="2" fill="#d1d5db"/>
+            </svg>
+            <p>Webcam Preview</p>
+        </div>
+
+        <!-- SUCCESS OVERLAY -->
+        <div id="successOverlay" class="success-overlay">
+            <svg width="72" height="72" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="white"/>
+                <path d="M7 12l3 3 7-7" stroke="#16a34a" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+    </div>
+
+    <p class="hint">Please align your face within the frame</p>
+
+    <!-- FORM -->
+    <form method="POST" id="captureForm">
+        <input type="hidden" name="image_data" id="image_data">
+
+        <!-- CAPTURE BUTTON -->
+        <button type="button" id="captureBtn" class="primary-btn">
+            Capture Face
+        </button>
+
+        <!-- AFTER CAPTURE -->
+        <div id="afterCapture" class="after-capture">
+            <div class="success-msg">✓ Face captured successfully</div>
+
+            <button type="submit" class="success-btn">
+                Continue to Login
+            </button>
+
+            <button type="button" id="retakeBtn" class="secondary-btn">
+                Retake Photo
+            </button>
+        </div>
+    </form>
+
+    <p class="footer-text">
+        Your face data will be used for identity verification during exams
+    </p>
+
+    <canvas id="canvas"></canvas>
+</div>
+
+<script src="{{ url_for('static', filename='js/face_capture.js') }}"></script>
+</body>
+</html>

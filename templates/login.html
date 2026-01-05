@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Smart Online Examination System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <h2>Smart Online Examination System</h2>
+
+        <form method="POST">
+
+            <!-- Email / Roll -->
+            <div class="form-group">
+                <label>Student Email ID / Roll Number</label>
+                <input type="text" name="username"
+                       placeholder="Enter your email ID or roll number" required>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password"
+                       placeholder="Enter your password" required>
+
+                <div class="forgot">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="btn-login">Login</button>
+
+        </form>
+
+        <p class="register-text">
+            New user?
+            <a href="/register">Register here</a>
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/face.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Face Verification</h2>
+    <p>Please verify your identity before starting the exam</p>
+
+    <video id="video" autoplay></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- SINGLE FORM -->
+    <form method="POST" id="verifyForm">
+        <input type="hidden" name="image_data" id="image_data">
+
+        <!-- ONE BUTTON ONLY -->
+        <button type="button" onclick="verifyFace()">
+            Verify Face
+        </button>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/camera_verify.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+flask
+opencv-python
+numpy==1.26.4
+sqlalchemy
+bcrypt
+face-recognition 

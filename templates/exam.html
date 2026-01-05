@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Exam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/exam.css') }}">
+</head>
+<body>
+
+<div class="exam-container">
+    <h2>Online Examination</h2>
+    <div class="timer">
+        Time Left: <span id="time">02:00</span>
+    </div>
+
+    <form method="POST" id="examForm">
+
+        {% for q in questions %}
+        <div class="question">
+            <p><strong>{{ loop.index }}. {{ q.q }}</strong></p>
+
+            {% for opt in q.options %}
+            <label>
+                <input type="radio" name="q{{ loop.index0 }}" value="{{ opt }}">
+                {{ opt }}
+            </label><br>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Submit Exam</button>
+    </form>
+</div>
+
+<script>
+let time = 120; // 2 minutes
+
+const timer = setInterval(() => {
+    let min = Math.floor(time / 60);
+    let sec = time % 60;
+
+    document.getElementById("time").innerText =
+        String(min).padStart(2, '0') + ":" + String(sec).padStart(2, '0');
+
+    if (time <= 0) {
+        clearInterval(timer);
+        document.getElementById("examForm").submit();
+    }
+    time--;
+}, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+    background: #f4f8ff;
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+video {
+    width: 240px;
+    border: 2px solid #2563eb;
+    border-radius: 10px;
+}
+
+canvas {
+    display: none;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}

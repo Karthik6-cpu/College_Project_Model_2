@@ -1,0 +1,15 @@
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.result-card {
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+}

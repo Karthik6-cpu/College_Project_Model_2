@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">
+        <!-- Book SVG -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4H20V20H4V4Z" stroke="#2563eb" stroke-width="2"/>
+            <path d="M9 4V20" stroke="#2563eb" stroke-width="2"/>
+        </svg>
+        <span>Smart Online Examination System</span>
+    </div>
+
+    <div class="user-info">
+
+        <!-- PROFILE LINK -->
+        <a href="/profile" class="profile-link">
+            <div class="user-text">
+                <strong>{{ name }}</strong>
+                <small>{{ roll }}</small>
+            </div>
+        </a>
+
+        <!-- LOGOUT -->
+        <a href="/logout" class="logout" title="Logout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M16 17L21 12L16 7" stroke="red" stroke-width="2"/>
+                <path d="M21 12H9" stroke="red" stroke-width="2"/>
+                <path d="M13 3H5V21H13" stroke="red" stroke-width="2"/>
+            </svg>
+        </a>
+    </div>
+</nav>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="container">
+
+    <h2>Welcome, {{ name }}</h2>
+    <p class="subtitle">Track your exam performance and upcoming tests</p>
+
+    <!-- ================= STATS ================= -->
+    <div class="stats">
+
+        <!-- Total Exams -->
+        <div class="stat-card">
+            <svg viewBox="0 0 24 24">
+                <rect x="4" y="4" width="16" height="16"
+                      stroke="#2563eb" stroke-width="2"/>
+            </svg>
+            <div>
+                <p>Total Exams Attempted</p>
+                <h3>12</h3>
+            </div>
+        </div>
+
+        <!-- Passed -->
+        <div class="stat-card">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9"
+                        stroke="green" stroke-width="2"/>
+                <path d="M8 12L11 15L16 9"
+                      stroke="green" stroke-width="2"/>
+            </svg>
+            <div>
+                <p>Exams Passed</p>
+                <h3>10</h3>
+            </div>
+        </div>
+
+        <!-- Average Score -->
+        <div class="stat-card">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 14L9 9L13 13L20 6"
+                      stroke="#9333ea" stroke-width="2"/>
+            </svg>
+            <div>
+                <p>Average Score</p>
+                <h3>85%</h3>
+            </div>
+        </div>
+
+        <!-- Upcoming -->
+        <div class="stat-card">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2"
+                      stroke="#f97316" stroke-width="2"/>
+                <path d="M3 10H21"
+                      stroke="#f97316" stroke-width="2"/>
+            </svg>
+            <div>
+                <p>Upcoming Exams</p>
+                <h3>3</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= GRID ================= -->
+    <div class="main-grid">
+
+        <!-- ===== Exam Activity ===== -->
+        <div class="box">
+            <h3>Exam Activity</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Exam</th>
+                        <th>Date</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Data Structures Mid-Term</td>
+                        <td>2024-12-10</td>
+                        <td>92%</td>
+                        <td class="pass">Pass</td>
+                    </tr>
+                    <tr>
+                        <td>Operating Systems Test</td>
+                        <td>2024-12-18</td>
+                        <td>45%</td>
+                        <td class="fail">Fail</td>
+                    </tr>
+                    <tr>
+                        <td>Computer Networks Exam</td>
+                        <td>2024-12-22</td>
+                        <td>-</td>
+                        <td class="pending">Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== Upcoming Exams ===== -->
+        <div class="box">
+            <h3>Upcoming Exams</h3>
+
+            <div class="exam-card">
+                <h4>Web Development Final</h4>
+                <p>Date: 2024-12-25</p>
+                <p>Time: 10:00 AM</p>
+                <a href="/face-verify?exam=web_dev_final" class="start-btn">
+                    Start Exam
+                </a>
+            </div>
+
+            <div class="exam-card">
+                <h4>Machine Learning Quiz</h4>
+                <p>Date: 2024-12-28</p>
+                <p>Time: 2:00 PM</p>
+                <a href="/face-verify?exam=ml_quiz" class="start-btn">
+                    Start Exam
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

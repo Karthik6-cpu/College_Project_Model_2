@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Instructions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/exam_instructions.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="instruction-card">
+        <h2>📘 Exam Instructions</h2>
+
+        <div class="exam-info">
+            <p><strong>Exam Name:</strong> {{ exam.name }}</p>
+            <p><strong>Duration:</strong> {{ exam.duration }} Minutes</p>
+            <p><strong>Total Questions:</strong> {{ exam.total_questions }}</p>
+            <p><strong>Total Marks:</strong> {{ exam.marks }}</p>
+        </div>
+
+        <hr>
+
+        <ul class="rules">
+            <li>✔ Face verification has been completed successfully.</li>
+            <li>✔ The exam timer will start immediately after clicking Start.</li>
+            <li>✔ Do not refresh or close the browser during the exam.</li>
+            <li>✔ Each question carries equal marks.</li>
+            <li>✔ The exam will auto-submit when time expires.</li>
+            <li>✔ No reattempt is allowed.</li>
+        </ul>
+
+        <div class="confirm">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">
+                I have read and understood the instructions.
+            </label>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('dashboard') }}" class="btn secondary">Cancel</a>
+            <a href="{{ url_for('start_exam', exam_id=exam.id) }}"
+               class="btn primary"
+               onclick="return checkAgreement()">
+               Start Exam
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function checkAgreement() {
+    if (!document.getElementById("agree").checked) {
+        alert("Please agree to the instructions before starting the exam.");
+        return false;
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>

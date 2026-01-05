@@ -1,0 +1,58 @@
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.instruction-card {
+    background: #fff;
+    width: 550px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.instruction-card h2 {
+    text-align: center;
+    color: #2563eb;
+}
+
+.exam-info p {
+    margin: 8px 0;
+}
+
+.rules {
+    margin-top: 20px;
+    padding-left: 20px;
+}
+
+.rules li {
+    margin-bottom: 8px;
+}
+
+.confirm {
+    margin-top: 20px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn.secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
